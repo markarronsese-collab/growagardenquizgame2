@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAME TIME!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GOOGLE LOGIN GATE -->
+  <div id="loginGate" class="login-gate">
+    <section class="login-card">
+      <div class="login-leaf">🌱</div>
+      <h1>WELCOME TO GAME TIME!</h1>
+      <p class="login-subtitle">Enter your name and verify your Google account to play and save your activity scores.</p>
+
+      <label class="login-label" for="playerName">Your Name</label>
+      <input id="playerName" class="login-name-input" type="text" maxlength="50" placeholder="Type your name" autocomplete="name">
+
+      <button id="googleVerifyBtn" class="google-verify-btn" type="button">
+        <span class="google-g">G</span>
+        <span>Verify your Gmail</span>
+      </button>
+
+      <div id="verifiedAccount" class="verified-account hidden">
+        <span class="verified-check">✓</span>
+        <span id="verifiedEmail"></span>
+      </div>
+
+      <button id="enterGameBtn" class="enter-game-btn" type="button" disabled>ENTER GAME</button>
+      <p id="loginMessage" class="login-message"></p>
+      <p class="login-note">Your score is saved separately for Activity 1, Activity 2, and Activity 3.</p>
+    </section>
+  </div>
+
+  <div id="playerBar" class="player-bar hidden">
+    <div>
+      <strong id="playerBarName">Player</strong>
+      <span id="playerBarEmail"></span>
+    </div>
+    <div class="player-actions">
+      <span class="score-pill">A1: <b id="savedScore1">—</b></span>
+      <span class="score-pill">A2: <b id="savedScore2">—</b></span>
+      <span class="score-pill">A3: <b id="savedScore3">—</b></span>
+      <button id="signOutBtn" type="button">Sign out</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <section id="mainMenu" class="screen active">
+      <div class="panel menu-panel">
+        <header class="main-header"><h1>GAME TIME!</h1></header>
+        <div class="topic-menu">
+          <button class="topic-card green" data-screen="topic1Screen">ACTIVITY 1<small>Multiple Choice</small></button>
+          <button class="topic-card yellow" data-screen="topic2Screen">ACTIVITY 2<small>Activity 2: Classification</small></button>
+          <button class="topic-card blue" data-screen="topic3Screen">ACTIVITY 3<small>Activity 3: Balance Sheet</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="topic1Screen" class="screen">
+      <div class="panel">
+        <header class="screen-header yellow-header">
+          <button class="backBtn">←</button>
+          <div><h2>ACTIVITY 1</h2><p id="progressText">0 / 10 Completed</p></div>
+          <button id="resetTopic1">↻</button>
+        </header>
+        <div class="number-grid">
+          <button class="questionBtn" data-index="0">1</button><button class="questionBtn" data-index="1">2</button>
+          <button class="questionBtn" data-index="2">3</button><button class="questionBtn" data-index="3">4</button>
+          <button class="questionBtn" data-index="4">5</button><button class="questionBtn" data-index="5">6</button>
+          <button class="questionBtn" data-index="6">7</button><button class="questionBtn" data-index="7">8</button>
+          <button class="questionBtn" data-index="8">9</button><button class="questionBtn" data-index="9">10</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="topic2Screen" class="screen">
+      <div class="activity-page classification-theme">
+        <header class="screen-header blue-header">
+          <button class="backBtn">←</button>
+          <div><h2>ACTIVITY 2</h2><p>Activity 2: Classification</p></div>
+          <button id="resetTopic2">↻</button>
+        </header>
+        <section class="activity-card">
+          <h3>Classify each account</h3>
+          <p>Type <b>Assets</b>, <b>Liabilities</b>, or <b>Equity</b>.</p>
+          <div id="classificationList" class="classification-list"></div>
+          <button id="checkTopic2" class="action-btn">CHECK ANSWERS</button>
+          <p id="topic2Status" class="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="topic3Screen" class="screen">
+      <div class="activity-page balance-theme">
+        <header class="screen-header brown-header">
+          <button class="backBtn">←</button>
+          <div><h2>ACTIVITY 3</h2><p>Activity 3: Balance Sheet</p></div>
+          <button id="resetTopic3">↻</button>
+        </header>
+        <section class="activity-card">
+          <div class="given-box">
+            <h3>Given</h3>
+            <p class="given-note">Use the given accounts and amounts to complete the Balance Sheet. You may place the accounts in any order, as long as they are under the correct section and matched with the correct amount. Press Enter after every answer to check it.</p>
+            <div id="givenGrid" class="given-grid"></div>
+          </div>
+
+          <div class="balance-sheet">
+            <div class="sheet-title">
+              <h2>PHOTO MO KO</h2>
+              <p>Balance Sheet</p>
+              <small>For the Month of September, 2019</small>
+            </div>
+
+            <div class="sheet-columns">
+              <section>
+                <h3>ASSETS</h3>
+                <div id="assetRows" class="rows"></div>
+                <div class="total-row">
+                  <span>Total Assets</span>
+                  <label class="money-field"><b>PHP</b><input class="amount-input" data-answer="181800" inputmode="numeric" placeholder="0"></label>
+                </div>
+              </section>
+
+              <section>
+                <h3>LIABILITIES AND CAPITAL</h3>
+                <div id="liabilityRows" class="rows"></div>
+                <div class="total-row">
+                  <span>Total Liabilities</span>
+                  <label class="money-field"><b>PHP</b><input class="amount-input" data-answer="125552" inputmode="numeric" placeholder="0"></label>
+                </div>
+                <div id="capitalRows" class="rows capital-rows"></div>
+                <div class="total-row final-total">
+                  <span>Total Liabilities and Capital</span>
+                  <label class="money-field"><b>PHP</b><input class="amount-input" data-answer="241850" inputmode="numeric" placeholder="0"></label>
+                </div>
+              </section>
+            </div>
+
+            <button id="checkTopic3" class="action-btn">CHECK ANSWERS</button>
+            <p id="topic3Status" class="status"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="questionPopup" class="overlay hidden">
+    <section class="quiz-popup">
+      <button id="closeQuestion" class="closeBtn">×</button>
+      <h2 id="questionTitle"></h2>
+      <p id="questionText"></p>
+      <div class="choices">
+        <button class="choiceBtn"></button><button class="choiceBtn"></button>
+        <button class="choiceBtn"></button><button class="choiceBtn"></button>
+      </div>
+    </section>
+  </div>
+
+  <div id="resultPopup" class="overlay hidden">
+    <section class="result-popup"><div id="resultIcon">✔</div><h2 id="resultMessage">CORRECT!</h2></section>
+  </div>
+
+  <div id="winPopup" class="overlay hidden">
+    <section class="result-popup"><div class="trophy">🏆</div><h2>CONGRATULATIONS!</h2><button id="playAgain" class="action-btn">PLAY AGAIN</button></section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="firebase-auth.js"></script>
+
+  <!-- ANIMATED BACKGROUND START -->
+  <div class="animated-bg" aria-hidden="true">
+    <div class="moving-cloud cloud-a"></div>
+    <div class="moving-cloud cloud-b"></div>
+    <div class="moving-cloud cloud-c"></div>
+    <div class="moving-cloud cloud-d"></div>
+
+    <div class="wind-leaf leaf-1">🍃</div>
+    <div class="wind-leaf leaf-2">🍃</div>
+    <div class="wind-leaf leaf-3">🍃</div>
+
+    <div class="garden-sway garden-sway-left"></div>
+    <div class="garden-sway garden-sway-right"></div>
+  </div>
+  <!-- ANIMATED BACKGROUND END -->
+
+</body>
+</html>

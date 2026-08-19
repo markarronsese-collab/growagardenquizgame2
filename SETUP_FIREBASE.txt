@@ -1,0 +1,29 @@
+FIREBASE CONNECTION STATUS
+==========================
+
+DONE:
+- Firebase Web App config connected
+- Google Authentication enabled
+- Firestore database created
+- Firestore security rules published
+
+ONE IMPORTANT STEP REMAINS FOR GITHUB PAGES:
+Firebase Console -> Authentication -> Settings -> Authorized domains
+Add:
+markarronsese-collab.github.io
+
+Then upload this whole project to your GitHub Pages repository.
+
+TEST:
+1. Open the GitHub Pages website.
+2. Type a name.
+3. Click "Verify your Gmail".
+4. Choose a Google account.
+5. Click ENTER GAME.
+6. Finish/check an activity.
+7. In Firebase Console -> Firestore Database -> Data, a `players` collection should appear.
+
+Scores stay separate for:
+- activity1
+- activity2
+- activity3
